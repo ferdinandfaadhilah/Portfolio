@@ -77,7 +77,6 @@ function renderSoftware(data) {
 function renderAbout(data) {
   $('#aboutHeading').textContent = data.about.heading;
   $('#aboutDesc').textContent    = data.about.description;
-    /* Gambar section About */
   if (data.about.image) {
     const img = $('#aboutImg');
     const ph  = $('#aboutPlaceholder');
@@ -168,9 +167,9 @@ function renderContact(data) {
       ${SOCIAL_ICONS[l.icon]}
       <span><span class="c-label">${l.label}</span><span class="c-value">${esc(l.value)}</span></span>
     </a>`).join('');
-$('#contactHelloBtn').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email);
-$('#contactHelloBtn').setAttribute('target', '_blank');
-$('#contactHelloBtn').setAttribute('rel', 'noopener noreferrer');
+  $('#contactHelloBtn').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email);
+  $('#contactHelloBtn').setAttribute('target', '_blank');
+  $('#contactHelloBtn').setAttribute('rel', 'noopener noreferrer');
 }
 
 function renderFooterSocial(data) {
@@ -275,6 +274,7 @@ function setupBackToTop() {
   }, { passive: true });
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
+
 function setYear() { $('#year').textContent = new Date().getFullYear(); }
 
 function showDataError(err) {
@@ -285,11 +285,135 @@ function showDataError(err) {
   $('.hero-center').prepend(notice);
 }
 
+/* =========================================================
+   SPOTLIGHT MOUSE FOLLOWER (Interactive Section)
+   ========================================================= */
+function setupSpotlight() {
+  const section = document.getElementById('spotlight');
+  if (!section) return;
+
+  const updateSpotlight = (e) => {
+    const rect = section.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    section.style.setProperty('--mouse-x', `${x}px`);
+    section.style.setProperty('--mouse-y', `${y}px`);
+  };
+
+  section.addEventListener('mousemove', updateSpotlight);
+  section.addEventListener('touchmove', (e) => {
+    const touch = e.touches[0];
+    updateSpotlight(touch);
+  }, { passive: true });
+}
+
+/* =========================================================
+   INTERACTIVE TERMINAL (CLI)
+   ========================================================= */
+function setupTerminal() {
+  const input = document.getElementById('terminalInput');
+  const output = document.getElementById('terminalOutput');
+  const body = document.getElementById('terminalBody');
+  const quickBtns = document.querySelectorAll('.terminal-quick-actions button');
+
+  if (!input || !output) return;
+
+  // Data commands
+  const commands = {
+    help: () => `Available commands:
+  <span class="cmd">whoami</span>    - Learn about Ferdinand
+  <span class="cmd">skills</span>    - View technical skills
+  <span class="cmd">projects</span>  - See featured projects
+  <span class="cmd">contact</span>   - Get in touch
+  <span class="cmd">clear</span>     - Clear terminal screen
+  <span class="cmd">sudo</span>      - Try it ;)` ,
+    
+    whoami: () => `Hi! I'm <span class="success">Ferdinand Faadhilah</span>.
+A student at SMK TI BAZMA majoring in SIJA.
+I'm a passionate Web Development Learner focusing on Frontend, JavaScript, and Node.js.
+I love building practical projects to solve real-world problems.`,
+    
+    skills: () => `Technical Stack:
+  <span class="cmd">Frontend:</span>  HTML, CSS, JavaScript
+  <span class="cmd">Backend:</span>   Node.js, Express.js
+  <span class="cmd">Tools:</span>     VS Code, Git, GitHub, Figma
+  <span class="cmd">Design:</span>    Canva, Photoshop, Illustrator`,
+    
+    projects: () => `Featured Projects:
+  1. <span class="success">ExploreID</span> - Digital platform for Indonesian tourism. [Completed]
+  2. <span class="cmd">RUANGSISWA</span> - Student digital workspace. [In Progress]
+  3. <span class="cmd">UPVANE</span> - Local clothing brand concept. [Concept Stage]
+  Type 'contact' to collaborate on these!`,
+    
+    contact: () => `Let's connect!
+  <span class="cmd">GitHub:</span>    github.com/ferdinandfaadhilah
+  <span class="cmd">Email:</span>     ferdnndfaadhilah@gmail.com
+  <span class="cmd">Instagram:</span> instagram.com/ferdinnd.fdhlh/`,
+    
+    clear: () => { output.innerHTML = ''; return ''; },
+    
+    sudo: () => `<span class="err">Error: Permission denied. You are not an admin. Nice try though! 😎</span>`
+  };
+
+  function printToTerminal(text, isCommand = false) {
+    const line = document.createElement('div');
+    if (isCommand) {
+      line.innerHTML = `<span class="prompt">ferdinand@portfolio:~$</span> ${text}`;
+    } else {
+      line.innerHTML = text;
+    }
+    output.appendChild(line);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function processCommand(cmd) {
+    const cleanCmd = cmd.trim().toLowerCase();
+    if (!cleanCmd) return;
+
+    printToTerminal(cleanCmd, true);
+
+    if (commands[cleanCmd]) {
+      const result = commands[cleanCmd]();
+      if (result) printToTerminal(result);
+    } else {
+      printToTerminal(`<span class="err">Command not found: ${cleanCmd}. Type 'help' for available commands.</span>`);
+    }
+  }
+
+  // Event Listeners
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      processCommand(input.value);
+      input.value = '';
+    }
+  });
+
+  // Keep focus on input when clicking terminal
+  body.addEventListener('click', () => input.focus());
+
+  // Quick action buttons
+  quickBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+      input.value = cmd;
+      processCommand(cmd);
+      input.value = '';
+      input.focus();
+    });
+  });
+
+  input.focus();
+}
+/* =========================================================
+   INIT
+   ========================================================= */
 document.addEventListener('DOMContentLoaded', async () => {
   setYear();
   setupNavbar();
   setupModal();
   setupBackToTop();
+  setupSpotlight();
+  setupTerminal();
   try {
     const data = await loadData();
     renderAll(data);
