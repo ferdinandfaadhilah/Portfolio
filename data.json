@@ -1,0 +1,61 @@
+{
+  "profile": {
+    "name": "Ferdinand Faadhilah",
+    "role": "Student | Technology Enthusiast | Web Development Learner",
+    "tagline": "I'm Ferdinand Faadhilah, a student passionate about technology and digital development.",
+    "shortBio": "I am a student at SMK TI BAZMA with an interest in technology, computer systems, networking, and web development. I enjoy exploring new things, learning different technologies, and building digital projects to improve my skills.",
+    "school": "SMK TI BAZMA",
+    "className": "XI-SIJA",
+    "major": "Sistem Informasi Jaringan dan Aplikasi (SIJA)",
+    "photo": "assets/ferdinand-profile.png"
+  },
+  "tools": [
+    "VS Code",
+    "Antigravity",
+    "Figma",
+    "Canva",
+    "Photoshop",
+    "Illustrator",
+    "Node.js",
+    "Express.js",
+    "CapCut",
+    "Filmora"
+  ],
+  "about": {
+    "heading": "Turning Curiosity Into Digital Skills.",
+    "description": "I'm a student at SMK TI BAZMA, majoring in Information Systems, Networking, and Applications (SIJA). I am currently exploring different areas of technology, learning how systems work, and developing my skills through practical projects.",
+    "image": "assets/about-photo.png",
+    "info": [
+      { "label": "School", "value": "SMK TI BAZMA" },
+      { "label": "Class", "value": "XI-SIJA" },
+      { "label": "Major", "value": "Sistem Informasi Jaringan & Aplikasi" },
+      { "label": "Current Focus", "value": "Frontend, JavaScript & Node.js" },
+      { "label": "Tech Interests", "value": "Web, Networking & Computer Systems" },
+      { "label": "Learning Style", "value": "Project-based & self-exploration" }
+    ]
+  },
+  "skills": [
+    { "category": "Web Development", "icon": "code", "description": "Building websites and web apps — from structure and styling to interactive features.", "items": ["HTML", "CSS", "JavaScript", "Node.js", "Express.js"] },
+    { "category": "Networking & Systems", "icon": "network", "description": "Understanding how computers, networks, and servers communicate and operate.", "items": ["Computer Networking", "Linux Fundamentals", "Server Fundamentals"] },
+    { "category": "Creative Tools", "icon": "creative", "description": "Designing visuals and editing content to support digital projects.", "items": ["Figma", "Adobe Photoshop", "Adobe Illustrator", "CapCut", "Filmora"] },
+    { "category": "Productivity", "icon": "productivity", "description": "Documenting work, presenting ideas, and staying organized.", "items": ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"] }
+  ],
+  "projects": [
+    { "title": "ExploreID", "description": "A digital platform designed to explore Indonesian destinations, culture, and tourism.", "category": "Web Development", "status": "Completed", "statusType": "completed", "link": "https://explore-id-five.vercel.app/", "image": "", "modalTitle": "", "modalMessage": "" },
+    { "title": "RUANGSISWA", "description": "A student-focused digital workspace designed to organize school activities, tasks, schedules, and deadlines.", "category": "Web Development / UI Concept", "status": "In Progress", "statusType": "progress", "link": "", "image": "", "modalTitle": "Project Still in Progress", "modalMessage": "RUANGSISWA is currently in its concept and presentation stage. Stay tuned for future updates." },
+    { "title": "Kopi Senja", "description": "A website project created to explore web development and interface implementation.", "category": "Web Development", "status": "In Development", "statusType": "progress", "link": "", "image": "", "modalTitle": "Project Under Development", "modalMessage": "This project is currently being developed. More details and updates will be available soon." },
+    { "title": "UPVANE", "description": "A local clothing brand concept focused on contemporary fashion, modern identity, and creative clothing presentation.", "category": "Fashion / Brand Concept", "status": "Concept Stage", "statusType": "concept", "link": "", "image": "", "modalTitle": "Brand Project in Progress", "modalMessage": "UPVANE is a local fashion brand concept that is currently in development. More updates coming soon." }
+  ],
+  "journey": [
+    { "step": "01", "title": "Exploring Frontend Development", "description": "Learning how HTML, CSS, and JavaScript come together to build clean, responsive user interfaces." },
+    { "step": "02", "title": "Learning JavaScript & Node.js", "description": "Going beyond the browser — writing logic, working with data, and exploring server-side basics." },
+    { "step": "03", "title": "Understanding Backend Fundamentals", "description": "Getting familiar with Express.js, APIs, and how the server side of an application works." },
+    { "step": "04", "title": "Exploring Computer Systems & Networking", "description": "Studying how systems, networks, and servers operate — the core of the SIJA major." },
+    { "step": "05", "title": "Building Practical Digital Projects", "description": "Turning what I learn into real projects like ExploreID, RUANGSISWA, and Kopi Senja." }
+  ],
+  "contact": {
+    "email": "ferdnndfaadhlh@gmail.com",
+    "github": "https://github.com/ferdinandfaadhilah",
+    "instagram": "https://www.instagram.com/ferdinnd.fdhlh/"
+  }
+}

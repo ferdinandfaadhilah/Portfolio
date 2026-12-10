@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferdinand Faadhilah — Personal Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ferdinand Faadhilah — Student, Technology Enthusiast, and Web Development Learner at SMK TI BAZMA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ====== SVG Symbols ====== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="burst" viewBox="0 0 100 100">
+      <g stroke="currentColor" stroke-width="7" stroke-linecap="round">
+        <line x1="50" y1="6"  x2="50" y2="94"/>
+        <line x1="6"  y1="50" x2="94" y2="50"/>
+        <line x1="19" y1="19" x2="81" y2="81"/>
+        <line x1="81" y1="19" x2="19" y2="81"/>
+        <line x1="27" y1="10" x2="73" y2="90"/>
+        <line x1="73" y1="10" x2="27" y2="90"/>
+      </g>
+    </symbol>
+    <symbol id="ext" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M14 4h6v6M20 4 11 13M18 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>
+    </symbol>
+  </svg>
+
+  <!-- ====== NAVBAR ====== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-pill container" aria-label="Main navigation">
+      <a href="#home" class="nav-logo">Ferdinand<svg class="burst burst-inline"><use href="#burst"/></svg></a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home"     class="nav-link active">Home</a></li>
+        <li><a href="#about"    class="nav-link">About</a></li>
+        <li><a href="#skills"   class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact"  class="nav-link">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ====== HERO ====== -->
+    <section id="home" class="hero hero-center">
+      <div class="hero-inner">
+
+        <!-- Label role kiri atas -->
+        <div class="hero-role hero-anim" style="--d:0ms">
+          <span class="role-dot"></span>
+          <div class="role-text">
+            <span class="role-line">Student · Web Development Learner</span>
+            <span class="role-line role-line--muted">based in Indonesia</span>
+          </div>
+        </div>
+
+        <!-- Foto stage (kosong kalau foto tidak ada) -->
+        <div class="hero-photo-stage hero-anim" style="--d:150ms">
+          <div class="photo-halo" aria-hidden="true"></div>
+          <img id="profileImg" class="hero-photo" alt="" hidden>
+        </div>
+
+        <!-- Nama: Ferdinand + Faadhilah -->
+        <div class="hero-name-wrap hero-anim" style="--d:300ms">
+          <h1 class="hero-bignum">Ferdinand</h1>
+          <h2 class="hero-subnum">Faadhilah</h2>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====== SOFTWARE STRIP (di luar hero, pasti keliatan) ====== -->
+    <div class="software-strip" aria-label="Tools I use">
+      <div class="software-track" id="softwareTrack"></div>
+    </div>
+
+    <!-- ====== ABOUT ====== -->
+    <section id="about" class="section about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title" id="aboutHeading"></h2>
+          <p class="section-lead" id="aboutDesc"></p>
+          <div class="about-info" id="aboutInfo"></div>
+        </div>
+        <div class="about-visual reveal">
+<div class="about-image">
+  <img id="aboutImg" class="about-photo" alt="Ferdinand Faadhilah" hidden>
+  <div class="about-img-placeholder" id="aboutPlaceholder">
+    <span class="initials">FF</span>
+    <p>Learning by building —<br>one project at a time.</p>
+  </div>
+  <span class="about-label">
+    <svg class="burst burst-sm"><use href="#burst"/></svg>
+    A STUDENT DEVELOPER
+  </span>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== MARQUEE ====== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Explore <svg class="burst burst-inline"><use href="#burst"/></svg> Learn <svg class="burst burst-inline"><use href="#burst"/></svg> Build <svg class="burst burst-inline"><use href="#burst"/></svg></span>
+        <span>Explore <svg class="burst burst-inline"><use href="#burst"/></svg> Learn <svg class="burst burst-inline"><use href="#burst"/></svg> Build <svg class="burst burst-inline"><use href="#burst"/></svg></span>
+      </div>
+    </div>
+
+    <!-- ====== SKILLS ====== -->
+    <section id="skills" class="section skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Skills</span>
+          <h2 class="section-title">Things I'm Learning &amp; Exploring.</h2>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====== PROJECTS ====== -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Portfolio</span>
+          <h2 class="section-title">Selected Projects.</h2>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====== LEARNING JOURNEY ====== -->
+    <section id="journey" class="section journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Journey</span>
+          <h2 class="section-title">Always Learning, Always Growing.</h2>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section id="contact" class="section contact">
+      <div class="container contact-grid">
+        <div class="contact-text reveal">
+          <span class="section-tag">Contact</span>
+          <h2 class="section-title">Have Something in Mind? Let's Connect.</h2>
+          <p class="section-lead">I'm always open to discussing technology, school projects, collaboration, or just learning together.</p>
+          <div class="contact-links" id="contactLinks"></div>
+        </div>
+        <aside class="contact-card reveal">
+          <svg class="burst burst-lg"><use href="#burst"/></svg>
+          <h3>Looking for a study buddy or collaborator?</h3>
+          <p>Let's build something and learn from it together.</p>
+          <a id="contactHelloBtn" href="#" class="btn btn-ghost btn-ghost--oncard">Say Hello</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Ferdinand Faadhilah <svg class="burst burst-sm"><use href="#burst"/></svg></h3>
+        <p>Personal Portfolio — Student at SMK TI BAZMA.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-social" id="footerSocial"></div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Ferdinand Faadhilah. Built with HTML, CSS, JavaScript &amp; JSON.</p>
+    </div>
+  </footer>
+
+  <!-- ====== PROJECT STATUS MODAL ====== -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal" role="document">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">✕</button>
+      <span class="modal-burst"><svg class="burst burst-sm"><use href="#burst"/></svg></span>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalMessage" class="modal-message"></p>
+      <button id="modalGotIt" class="btn btn-primary">Got It</button>
+    </div>
+  </div>
+
+  <!-- ====== BACK TO TOP ====== -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
