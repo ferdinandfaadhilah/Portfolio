@@ -66,7 +66,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .burst-sm     { width: 20px; height: 20px; }
 .burst-lg     { width: 56px; height: 56px; }
 .burst-xs     { width: 26px; height: 26px; }
-.burst-lg, .burst-xs { animation: spin 16s linear infinite; }
+.burst-lg, .burst-xs, .modal-burst .burst-sm { animation: spin 16s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .btn {
@@ -431,7 +431,16 @@ body.hero-ready .hero-anim { opacity: 1; transform: none; }
   border: 1px solid var(--border); border-radius: var(--radius-lg);
   padding: 44px 40px; overflow: hidden;
 }
-.contact-card::before { content: ""; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, var(--burgundy) 0%, transparent 70%); opacity: 0.7; }
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--burgundy) 0%, transparent 70%);
+  opacity: 0.7;
+  opacity: 0.15;
+}
 .contact-card .burst-lg { position: absolute; bottom: -16px; left: -16px; color: var(--accent-muted); opacity: 0.5; }
 .contact-card h3 { font-size: 1.5rem; font-weight: 800; line-height: 1.25; max-width: 320px; position: relative; }
 .contact-card p { margin: 14px 0 26px; color: var(--text-secondary); position: relative; }
