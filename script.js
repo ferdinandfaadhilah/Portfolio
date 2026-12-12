@@ -1,5 +1,5 @@
 /* =========================================================
-   FERDINAND FAADHILAH — PORTFOLIO SCRIPT (FINAL)
+   FERDINAND FAADHILAH — PORTFOLIO SCRIPT (CLEAN + 3D)
    ========================================================= */
 'use strict';
 
@@ -59,9 +59,11 @@ function renderHero(data) {
   const p = data.profile;
   if (p.photo) {
     const img = $('#profileImg');
-    img.addEventListener('load',  () => { img.hidden = false; });
-    img.addEventListener('error', () => { img.hidden = true;  });
-    img.src = p.photo;
+    if (img) {
+      img.addEventListener('load',  () => { img.hidden = false; });
+      img.addEventListener('error', () => { img.hidden = true;  });
+      img.src = p.photo;
+    }
   }
 }
 
@@ -80,12 +82,14 @@ function renderAbout(data) {
   if (data.about.image) {
     const img = $('#aboutImg');
     const ph  = $('#aboutPlaceholder');
-    img.addEventListener('load',  () => { img.hidden = false; ph.style.display = 'none'; });
-    img.addEventListener('error', () => { img.hidden = true;  ph.style.display = '';     });
-    img.src = data.about.image;
+    if (img && ph) {
+      img.addEventListener('load',  () => { img.hidden = false; ph.style.display = 'none'; });
+      img.addEventListener('error', () => { img.hidden = true;  ph.style.display = '';     });
+      img.src = data.about.image;
+    }
   }
   $('#aboutInfo').innerHTML = data.about.info.map(i => `
-    <div class="info-card">
+    <div class="info-card tilt-card">
       <span class="label">${esc(i.label)}</span>
       <div class="value">${esc(i.value)}</div>
     </div>`).join('');
@@ -93,7 +97,7 @@ function renderAbout(data) {
 
 function renderSkills(data) {
   $('#skillsGrid').innerHTML = data.skills.map((s, i) => `
-    <article class="skill-card reveal" style="--rd:${i * 100}ms">
+    <article class="skill-card reveal tilt-card" style="--rd:${i * 100}ms">
       <div class="skill-icon">${SKILL_ICONS[s.icon] || SKILL_ICONS.code}</div>
       <h3>${esc(s.category)}</h3>
       <p>${esc(s.description)}</p>
@@ -116,7 +120,7 @@ function renderProjects(data) {
       ? `<img src="${esc(pr.image)}" alt="Preview of ${esc(pr.title)}">`
       : `<span class="initials">${esc(initials)}</span><svg class="burst burst-sm"><use href="#burst"/></svg>`;
     return `
-    <article class="project-card reveal" style="--rd:${i * 100}ms" data-index="${i}" tabindex="-1">
+    <article class="project-card reveal tilt-card" style="--rd:${i * 100}ms" data-index="${i}" tabindex="-1">
       <div class="project-preview">${preview}</div>
       <div class="project-body">
         <div class="project-meta">
@@ -286,124 +290,69 @@ function showDataError(err) {
 }
 
 /* =========================================================
-   SPOTLIGHT MOUSE FOLLOWER (Interactive Section)
+   TYPING EFFECT - SUBTITLE (kayak referensi)
    ========================================================= */
-function setupSpotlight() {
-  const section = document.getElementById('spotlight');
-  if (!section) return;
+function setupTypingSubtitle() {
+  const el = document.getElementById('typingText');
+  if (!el) return;
 
-  const updateSpotlight = (e) => {
-    const rect = section.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    section.style.setProperty('--mouse-x', `${x}px`);
-    section.style.setProperty('--mouse-y', `${y}px`);
-  };
+  const phrases = [
+    'Student · Web Development Learner',
+    'Frontend Enthusiast',
+    'Node.js Explorer',
+    'Based in Indonesia 🇮🇩'
+  ];
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+  let speed = 80;
 
-  section.addEventListener('mousemove', updateSpotlight);
-  section.addEventListener('touchmove', (e) => {
-    const touch = e.touches[0];
-    updateSpotlight(touch);
-  }, { passive: true });
+  function type() {
+    const current = phrases[phraseIdx];
+    if (isDeleting) {
+      el.textContent = current.substring(0, charIdx - 1);
+      charIdx--;
+      speed = 40;
+    } else {
+      el.textContent = current.substring(0, charIdx + 1);
+      charIdx++;
+      speed = 80;
+    }
+    if (!isDeleting && charIdx === current.length) {
+      speed = 2000;
+      isDeleting = true;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
+      phraseIdx = (phraseIdx + 1) % phrases.length;
+      speed = 400;
+    }
+    setTimeout(type, speed);
+  }
+  setTimeout(type, 600);
 }
 
 /* =========================================================
-   INTERACTIVE TERMINAL (CLI)
+   3D TILT EFFECT (kayak referensi)
    ========================================================= */
-function setupTerminal() {
-  const input = document.getElementById('terminalInput');
-  const output = document.getElementById('terminalOutput');
-  const body = document.getElementById('terminalBody');
-  const quickBtns = document.querySelectorAll('.terminal-quick-actions button');
-
-  if (!input || !output) return;
-
-  // Data commands
-  const commands = {
-    help: () => `Available commands:
-  <span class="cmd">whoami</span>    - Learn about Ferdinand
-  <span class="cmd">skills</span>    - View technical skills
-  <span class="cmd">projects</span>  - See featured projects
-  <span class="cmd">contact</span>   - Get in touch
-  <span class="cmd">clear</span>     - Clear terminal screen
-  <span class="cmd">sudo</span>      - Try it ;)` ,
-    
-    whoami: () => `Hi! I'm <span class="success">Ferdinand Faadhilah</span>.
-A student at SMK TI BAZMA majoring in SIJA.
-I'm a passionate Web Development Learner focusing on Frontend, JavaScript, and Node.js.
-I love building practical projects to solve real-world problems.`,
-    
-    skills: () => `Technical Stack:
-  <span class="cmd">Frontend:</span>  HTML, CSS, JavaScript
-  <span class="cmd">Backend:</span>   Node.js, Express.js
-  <span class="cmd">Tools:</span>     VS Code, Git, GitHub, Figma
-  <span class="cmd">Design:</span>    Canva, Photoshop, Illustrator`,
-    
-    projects: () => `Featured Projects:
-  1. <span class="success">ExploreID</span> - Digital platform for Indonesian tourism. [Completed]
-  2. <span class="cmd">RUANGSISWA</span> - Student digital workspace. [In Progress]
-  3. <span class="cmd">UPVANE</span> - Local clothing brand concept. [Concept Stage]
-  Type 'contact' to collaborate on these!`,
-    
-    contact: () => `Let's connect!
-  <span class="cmd">GitHub:</span>    github.com/ferdinandfaadhilah
-  <span class="cmd">Email:</span>     ferdnndfaadhilah@gmail.com
-  <span class="cmd">Instagram:</span> instagram.com/ferdinnd.fdhlh/`,
-    
-    clear: () => { output.innerHTML = ''; return ''; },
-    
-    sudo: () => `<span class="err">Error: Permission denied. You are not an admin. Nice try though! 😎</span>`
-  };
-
-  function printToTerminal(text, isCommand = false) {
-    const line = document.createElement('div');
-    if (isCommand) {
-      line.innerHTML = `<span class="prompt">ferdinand@portfolio:~$</span> ${text}`;
-    } else {
-      line.innerHTML = text;
-    }
-    output.appendChild(line);
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function processCommand(cmd) {
-    const cleanCmd = cmd.trim().toLowerCase();
-    if (!cleanCmd) return;
-
-    printToTerminal(cleanCmd, true);
-
-    if (commands[cleanCmd]) {
-      const result = commands[cleanCmd]();
-      if (result) printToTerminal(result);
-    } else {
-      printToTerminal(`<span class="err">Command not found: ${cleanCmd}. Type 'help' for available commands.</span>`);
-    }
-  }
-
-  // Event Listeners
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      processCommand(input.value);
-      input.value = '';
-    }
-  });
-
-  // Keep focus on input when clicking terminal
-  body.addEventListener('click', () => input.focus());
-
-  // Quick action buttons
-  quickBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cmd = btn.dataset.cmd;
-      input.value = cmd;
-      processCommand(cmd);
-      input.value = '';
-      input.focus();
+function setupTiltCards() {
+  const cards = $$('.tilt-card');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
     });
   });
-
-  input.focus();
 }
+
 /* =========================================================
    INIT
    ========================================================= */
@@ -412,11 +361,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupNavbar();
   setupModal();
   setupBackToTop();
-  setupSpotlight();
-  setupTerminal();
+  setupTypingSubtitle();
   try {
     const data = await loadData();
     renderAll(data);
+    setupTiltCards(); // panggil SETELAH render biar cards udah ada di DOM
   } catch (err) {
     showDataError(err);
   }

@@ -13,6 +13,11 @@
 </head>
 <body>
 
+  <!-- Shooting Stars Background -->
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+
   <!-- ====== SVG Symbols ====== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="burst" viewBox="0 0 100 100">
@@ -58,12 +63,12 @@
         <div class="hero-role hero-anim" style="--d:0ms">
           <span class="role-dot"></span>
           <div class="role-text">
-            <span class="role-line" id="typingText"></span><span class="typing-cursor">|</span>
+            <span class="role-line" id="typingText"></span><span class="typing-cursor"></span>
             <span class="role-line role-line--muted">based in Indonesia</span>
           </div>
         </div>
 
-        <!-- Foto stage (kosong kalau foto tidak ada) -->
+        <!-- Foto stage -->
         <div class="hero-photo-stage hero-anim" style="--d:150ms">
           <div class="photo-halo" aria-hidden="true"></div>
           <img id="profileImg" class="hero-photo" alt="" hidden>
@@ -78,7 +83,7 @@
       </div>
     </section>
 
-    <!-- ====== SOFTWARE STRIP (di luar hero, pasti keliatan) ====== -->
+    <!-- ====== SOFTWARE STRIP ====== -->
     <div class="software-strip" aria-label="Tools I use">
       <div class="software-track" id="softwareTrack"></div>
     </div>
@@ -93,17 +98,17 @@
           <div class="about-info" id="aboutInfo"></div>
         </div>
         <div class="about-visual reveal">
-<div class="about-image">
-  <img id="aboutImg" class="about-photo" alt="Ferdinand Faadhilah" hidden>
-  <div class="about-img-placeholder" id="aboutPlaceholder">
-    <span class="initials">FF</span>
-    <p>Learning by building —<br>one project at a time.</p>
-  </div>
-  <span class="about-label">
-    <svg class="burst burst-sm"><use href="#burst"/></svg>
-    A STUDENT DEVELOPER
-  </span>
-</div>
+          <div class="about-image">
+            <img id="aboutImg" class="about-photo" alt="Ferdinand Faadhilah" hidden>
+            <div class="about-img-placeholder" id="aboutPlaceholder">
+              <span class="initials">FF</span>
+              <p>Learning by building —<br>one project at a time.</p>
+            </div>
+            <span class="about-label">
+              <svg class="burst burst-sm"><use href="#burst"/></svg>
+              A STUDENT DEVELOPER
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -166,47 +171,7 @@
         </aside>
       </div>
     </section>
-        <!-- ====== INTERACTIVE TERMINAL (CLI) ====== -->
-    <section class="terminal-section" id="terminalSection">
-      <div class="terminal-window">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-          <div class="terminal-title">ferdinand@portfolio: ~</div>
-        </div>
-        <div class="terminal-body" id="terminalBody">
-          <div class="terminal-output" id="terminalOutput">
-            <div class="welcome-msg">
-              <pre class="ascii-art">
-  _____ _   _  ____  ____  _   _  ___  ____  
- |  ___| | | |/ ___||  _ \| | | |/ _ \|  _ \ 
- | |_  | | | |\___ \| |_) | | | | | | | |_) |
- |  _| | |_| | ___) |  _ <| |_| | |_| |  _ < 
- |_|    \___/ |____/|_| \_\\___/ \___/|_| \_\
-              </pre>
-              <p>Welcome to Ferdinand's Interactive Terminal v1.0.0</p>
-              <p>Type <span class="cmd">help</span> to see available commands, or click the quick actions below.</p>
-              <br>
-            </div>
-          </div>
-          <div class="terminal-input-line">
-            <span class="prompt">ferdinand@portfolio:~$</span>
-            <input type="text" id="terminalInput" autocomplete="off" spellcheck="false" autofocus>
-          </div>
-        </div>
-        <div class="terminal-quick-actions">
-          <button data-cmd="help">help</button>
-          <button data-cmd="whoami">whoami</button>
-          <button data-cmd="skills">skills</button>
-          <button data-cmd="projects">projects</button>
-          <button data-cmd="contact">contact</button>
-          <button data-cmd="clear">clear</button>
-        </div>
-      </div>
-    </section>
+
   </main>
 
   <!-- ====== FOOTER ====== -->
